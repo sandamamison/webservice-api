@@ -16,7 +16,7 @@
 | 0 | Préparation | Fait | | 7b73060 |
 | 1 | Isoler le modèle | Fait | | bfd4034 |
 | 2 | Première route API v1 | Fait | 45 | bfd4034 |
-| 3 | Codes HTTP et erreurs JSON | À faire | | |
+| 3 | Codes HTTP et erreurs JSON | Fait | 20 | 825568f |
 | 4 | POST, PUT, DELETE | À faire | | |
 | 5 | Validation et format d'erreur v1 | À faire | | |
 | 6 | Pourquoi versionner (exercice) | À faire | | |
@@ -45,7 +45,19 @@ Content-Type: application/json
 ### Partie 3 — 404 JSON
 
 ```
-(commande + réponse)
+curl -i http://localhost:8000/apiv1/commandes/99999
+
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{"erreur":"Commande non trouvée"}
+
+curl -i http://localhost:8000/apiv1/inconnu
+
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{"erreur":"Route introuvable"}
 ```
 
 ### Partie 4 — POST / PUT / DELETE
