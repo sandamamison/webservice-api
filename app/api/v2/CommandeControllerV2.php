@@ -1,0 +1,6 @@
+<?php
+
+class CommandeControllerV2
+{
+
+}

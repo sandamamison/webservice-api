@@ -9,5 +9,5 @@ Flight::route('GET /apiv1/commandes/@id', function ($id) {
 });
 
 Flight::group('/api/v2', function(){
-    
+
 });
