@@ -91,7 +91,7 @@ Content-Type: application/json
 
 **Partie 2 — Que renvoie l'API quand la table est vide ? Est-ce du JSON valide ?**
 
-…
+L'API renvoie `[]` (un tableau vide) quand la table est vide. C'est du JSON valide car un tableau vide est une structure JSON correcte.
 
 **Partie 7 — Pourquoi n'est-il pas nécessaire de dupliquer le SQL entre la v1 et la v2 ?**
 
