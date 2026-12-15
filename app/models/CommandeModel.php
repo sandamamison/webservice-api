@@ -2,11 +2,42 @@
 
 class CommandeModel
 {
-    public static function lister(): array
+    public static function lister(?string $statut = null, ?int $limite = null, int $decalage = 0): array
     {
         $pdo = Flight::db();
-        return $pdo->query('SELECT * FROM commandes ORDER BY id')
-                   ->fetchAll(PDO::FETCH_ASSOC);
+        $sql = 'SELECT * FROM commandes ORDER BY id';
+        $params = [];
+
+        if ($statut !== null) {
+            $sql .= ' AND statut = :statut';
+            $params['statut'] = $statut;
+        }
+
+        if ($limite !== null) {
+            $sql .= ' LIMIT :limite';
+            $params['limite'] = $limite;
+        }
+
+        if ($decalage !== 0) {
+            $sql .= ' OFFSET :decalage';
+            $params['decalage'] = $decalage;
+        }
+
+        return $pdo->query($sql, $params)->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public static function compter(?string $statut = null): int
+    {
+        $pdo = Flight::db();
+        $sql = 'SELECT COUNT(*) FROM commandes';
+        $params = [];
+
+        if ($statut !== null) {
+            $sql .= ' WHERE statut = :statut';
+            $params['statut'] = $statut;
+        }
+
+        return (int) $pdo->query($sql, $params)->fetchColumn();
     }
 
     public static function trouver(int $id): ?array
