@@ -17,12 +17,47 @@ Flight::register('db', PDO::class, ['sqlite:' . __DIR__ . '/database.db'], funct
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 });
 
+// Partie 0 / 1 - Route web existante avec affichage HTML
+$afficherCommandes = function (): void {
+    $commandes = CommandeModel::lister();
+    $echapper = static fn (mixed $valeur): string =>
+        htmlspecialchars((string) $valeur, ENT_QUOTES, 'UTF-8');
+
+    echo '<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Liste des commandes</title>
+</head>
+<body>
+    <h1>Liste des commandes</h1>
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Client</th><th>Montant</th><th>Statut</th><th>Date</th></tr>
+        </thead>
+        <tbody>';
+
+    foreach ($commandes as $commande) {
+        echo '<tr>
+            <td>' . $echapper($commande['id']) . '</td>
+            <td>' . $echapper($commande['client']) . '</td>
+            <td>' . $echapper(number_format((int) $commande['montant'], 0, ',', ' ')) . ' Ar</td>
+            <td>' . $echapper($commande['statut']) . '</td>
+            <td>' . $echapper($commande['date_cmd']) . '</td>
+        </tr>';
+    }
+
+    echo '</tbody>
+    </table>
+</body>
+</html>';
+};
+
+Flight::route('GET /', $afficherCommandes);
+Flight::route('GET /commandes', $afficherCommandes);
+
 // Partie 2 - Charger les routes API
 require __DIR__ . '/api/routes.php';
-
-// Partie 0 / 1 - Route web existante
-Flight::route('GET /commandes', function (): void {
-    echo '<h1>Commandes</h1>';
-});
 
 Flight::start();
