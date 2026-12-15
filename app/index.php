@@ -2,16 +2,24 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/../vendor/autoload.php';
-require_once __DIR__ . '/models/CommandeModel.php';
+error_reporting(E_ALL);
+ini_set('display_errors', '1');
 
-Flight::register('db', PDO::class, ['sqlite:' . __DIR__ . '/../database.db'], function (PDO $pdo): void {
+require __DIR__ . '/../vendor/autoload.php';
+
+// Inclusion des fichiers de modèles et contrôleurs
+require __DIR__ . '/models/CommandeModel.php';
+require __DIR__ . '/api/v1/CommandeControllerV1.php';
+
+// Connexion SQLite partagée
+Flight::register('db', PDO::class, ['sqlite:' . __DIR__ . '/database.db'], function (PDO $pdo): void {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 });
 
+// Partie 0 / 1 - Route web existante avec affichage HTML
 $afficherCommandes = function (): void {
-    $commandes = \models\CommandeModel::lister();
+    $commandes = CommandeModel::lister();
     $echapper = static fn (mixed $valeur): string =>
         htmlspecialchars((string) $valeur, ENT_QUOTES, 'UTF-8');
 
@@ -48,6 +56,8 @@ $afficherCommandes = function (): void {
 
 Flight::route('GET /', $afficherCommandes);
 Flight::route('GET /commandes', $afficherCommandes);
-// TODO Partie 2+ : charger api/routes.php et configurer Flight::map('notFound', ...)
+
+// Partie 2 - Charger les routes API
+require __DIR__ . '/api/routes.php';
 
 Flight::start();
