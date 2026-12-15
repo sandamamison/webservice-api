@@ -7,3 +7,7 @@ Flight::route('GET /apiv1/commandes', [CommandeControllerV1::class, 'lister']);
 Flight::route('GET /apiv1/commandes/@id', function ($id) {
     CommandeControllerV1::lire((int)$id);
 });
+
+Flight::group('/api/v2', function(){
+    
+});
